@@ -9,16 +9,7 @@
     "lifetime": true,
     "code": "GODARK25"
   },
-  {
-    "title": "iMazing",
-    "description": "An iPhone and iPad manager for local backups and data transfers.",
-    "icon": "/images/deals/imazing.png",
-    "url": "https://imazing.com/blackfriday",
-    "deal": "40% off Personal subscriptions",
-    "category": "Apps & resources",
-    "lifetime": false,
-    "code": null
-  },
+
   {
     "title": "Linux Foundation",
     "description": "Linux and cybersecurity courses and certification exams.",
@@ -39,16 +30,7 @@
     "lifetime": true,
     "code": null
   },
-  {
-    "title": "Proton Unlimited",
-    "description": "Encrypted email, cloud storage, passwords and VPN in one subscription.",
-    "icon": "/images/deals/proton.png",
-    "url": "https://proton.me/black-friday",
-    "deal": "50% off your first year",
-    "category": "Apps & resources",
-    "lifetime": false,
-    "code": null
-  },
+
   {
     "title": "Standard Notes",
     "description": "An encrypted notes app with cross-device sync.",

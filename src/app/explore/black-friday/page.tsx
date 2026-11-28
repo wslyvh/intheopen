@@ -23,7 +23,12 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: site.locale,
     images: [
-      { url: "/opengraph-image", width: 1200, height: 630, alt: site.name },
+      {
+        url: `${path}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Black Friday deals | In the Open",
+      },
     ],
   },
   twitter: {
@@ -32,7 +37,12 @@ export const metadata: Metadata = {
     description: dealsDescription,
     site: "@intheopencc",
     creator: "@intheopencc",
-    images: [{ url: "/opengraph-image", alt: site.name }],
+    images: [
+      {
+        url: `${path}/opengraph-image`,
+        alt: "Black Friday deals | In the Open",
+      },
+    ],
   },
 };
 
