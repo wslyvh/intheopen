@@ -128,9 +128,12 @@ export function CategoryProjects({
       <p className="text-base-content/75 mt-6 max-w-2xl text-lg leading-8">
         {copy.description}
       </p>
-      <p className="mt-5 text-sm">
+      <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <Link href="/explore/black-friday" className={textLink}>
           Black Friday privacy deals
+        </Link>
+        <Link href="/explore/criteria" className={textLink}>
+          How we select tools
         </Link>
       </p>
       {protectionLevels.map((level) => {
