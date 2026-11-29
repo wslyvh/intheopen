@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { site } from "@/utils/site";
 
@@ -54,6 +55,14 @@ export default function AboutPage() {
               and digital rights. Today that includes a monthly newsletter and
               projects like Paperweight and Magpii. The goal is simple: make
               privacy practical, understandable, and participatory.
+            </p>
+            <p>
+              <Link
+                href="/explore/criteria"
+                className="hover:text-base-content/75 focus-visible:outline-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                How we select tools
+              </Link>
             </p>
           </div>
 

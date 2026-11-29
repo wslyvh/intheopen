@@ -60,6 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 0.8,
     },
+    {
+      url: `${site.url}/explore/criteria`,
+      lastModified: "2026-11-29",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     ...loadCategories().flatMap((category) => [
       {
         url: `${site.url}/explore/${category.slug}`,
