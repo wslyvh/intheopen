@@ -17,6 +17,7 @@ import {
   platformLabels,
   pricingLabels,
   protectionLevels,
+  isBasedInEurope,
   type Project,
 } from "@/utils/explore";
 
@@ -40,6 +41,23 @@ function FactValues({ values }: { values: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function ProjectLocationBadges({ project }: { project: Project }) {
+  return (
+    <>
+      {project.local_available === true && (
+        <span className={metadataBadge}>
+          <Monitor className="size-3.5" aria-hidden="true" /> Local
+        </span>
+      )}
+      {isBasedInEurope(project.country) === true && (
+        <span className={metadataBadge}>
+          <Globe className="size-3.5" aria-hidden="true" /> Europe
+        </span>
+      )}
+    </>
   );
 }
 
@@ -86,6 +104,7 @@ export function ProjectCard({ project }: { project: Project }) {
               required
             </span>
           )}
+          <ProjectLocationBadges project={project} />
           {project.platforms.map((platform) => {
             const Icon =
               platform === "web"
@@ -129,8 +148,8 @@ export function CategoryProjects({
         {copy.description}
       </p>
       <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <Link href="/explore/black-friday" className={textLink}>
-          Black Friday privacy deals
+        <Link href="/explore" className={textLink}>
+          All categories
         </Link>
         <Link href="/explore/criteria" className={textLink}>
           How we select tools
@@ -194,7 +213,7 @@ export function ProjectProfile({
   ];
   const about: [string, ReactNode][] = [
     ["Operator", project.operator ?? "Unknown"],
-    ["Country", project.country ?? "Unknown"],
+    ["Country", project.country ?? "-"],
     [
       "Code license",
       <div key="license">
@@ -232,6 +251,22 @@ export function ProjectProfile({
       />,
     ],
     ["Pricing", pricingLabels[project.pricing]],
+    [
+      "Standalone local use",
+      typeof project.local_available === "boolean"
+        ? project.local_available
+          ? "Yes"
+          : "No"
+        : "-",
+    ],
+    [
+      "Data hosting",
+      Array.isArray(project.hosting_locations)
+        ? project.hosting_locations.length
+          ? project.hosting_locations.join(" / ")
+          : "Your device"
+        : "-",
+    ],
   ];
   return (
     <>
@@ -270,6 +305,7 @@ export function ProjectProfile({
                 ? "Account required"
                 : "No account required"}
           </span>
+          <ProjectLocationBadges project={project} />
         </nav>
       </div>
       <section

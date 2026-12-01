@@ -17,8 +17,9 @@ import {
   type Project,
 } from "@/utils/explore";
 import { protectionLevels } from "@/utils/protection-levels";
+import { logoGridPositions } from "@/utils/open-graph-layout";
 
-export const alt = "AI assistant features and privacy | In the Open";
+export const alt = "Project features and privacy | In the Open";
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -130,15 +131,21 @@ export default async function Image({
     ),
   );
   if (!project) {
-    const placements = [
-      { id: "brave-leo", column: 1, row: 4 },
-      { id: "duck-ai", column: 2, row: 2 },
-      { id: "proton-lumo", column: 3, row: 3 },
-      { id: "venice", column: 4, row: 0 },
-      { id: "confer", column: 6, row: 1 },
-    ];
+    const order = copy.logoOrder ?? [];
+    const positionInOrder = (id: string) => {
+      const index = order.indexOf(id);
+      return index < 0 ? order.length : index;
+    };
+    const projects = [...entry.category.projects].sort(
+      (a, b) => positionInOrder(a.id) - positionInOrder(b.id),
+    );
+    const positions = logoGridPositions(projects.length);
+    const placements = projects.map((item, index) => ({
+      id: item.id,
+      ...positions[index],
+    }));
     return renderOpenGraph({
-      title: "Private AI",
+      title: copy.title,
       eyebrow: "explore",
       footer: null,
       footerDivider: false,

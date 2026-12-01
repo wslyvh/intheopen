@@ -29,14 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entry = getExploreEntry(slug);
   if (!entry) notFound();
+  const copy = categoryCopy(entry.category.slug);
   const { title, description } = entry.project
     ? {
         title: `${entry.project.name}: Privacy and features`,
         description: entry.project.description,
       }
     : {
-        ...categoryCopy(slug),
-        title: `${categoryCopy(slug).title} assistants`,
+        title: copy.seoTitle,
+        description: copy.description,
       };
   const path = `/explore/${slug}`;
   return {
@@ -46,10 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? [
           entry.project.name,
           `${entry.project.name} privacy`,
-          "AI assistants",
-          "AI privacy",
+          ...copy.keywords.slice(1),
         ]
-      : ["private AI", "AI assistants", "AI privacy"],
+      : copy.keywords,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
@@ -113,11 +113,17 @@ export default async function ExplorePage({ params }: Props) {
             name: "Home",
             item: site.url,
           },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Explore",
+            item: `${site.url}/explore`,
+          },
           ...(project
             ? [
                 {
                   "@type": "ListItem",
-                  position: 2,
+                  position: 3,
                   name: categoryCopy(entry.category.slug).title,
                   item: `${site.url}/explore/${entry.category.slug}`,
                 },
@@ -125,7 +131,7 @@ export default async function ExplorePage({ params }: Props) {
             : []),
           {
             "@type": "ListItem",
-            position: project ? 3 : 2,
+            position: project ? 4 : 3,
             name: title,
             item: url,
           },
@@ -138,7 +144,8 @@ export default async function ExplorePage({ params }: Props) {
             name: project.name,
             description: project.description,
             url: project.links.website,
-            applicationCategory: "ProductivityApplication",
+            applicationCategory: categoryCopy(entry.category.slug)
+              .applicationCategory,
             featureList: project.features.map(
               (feature) => featureLabels[feature] ?? feature,
             ),
@@ -183,6 +190,17 @@ export default async function ExplorePage({ params }: Props) {
                 className="text-base-content focus-visible:outline-primary hover:text-base-content/75 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-base-content/40">
+              /
+            </li>
+            <li>
+              <Link
+                href="/explore"
+                className="text-base-content focus-visible:outline-primary hover:text-base-content/75 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                Explore
               </Link>
             </li>
             <li aria-hidden="true" className="text-base-content/40">
