@@ -17,6 +17,7 @@
     "features": ["chat", "documents", "search", "agents"],
     "platforms": ["windows", "macos", "linux", "android", "ios"],
     "account_required": false,
+    "local_available": true,
     "protection_level": "basic",
     "privacy": {
       "highlights": [
@@ -27,29 +28,19 @@
         "Submitting feedback shares the full conversation with Brave, which keeps it for one year.",
         "Premium confirms payment without attaching your payment details to each chat request."
       ],
-      "notes": "Select GLM 5.3 Flash in Leo to use the protected beta, available in the stable browser. This protection does not extend to other models or every Leo feature. Brave currently verifies the protected environment and supplies its encryption key to your browser. Web search sends generated queries to Brave Search, which can read them under a zero-retention policy."
+      "notes": "Select GLM 5.3 Flash in Leo to use the protected beta, available in the stable browser. This protection does not extend to other models or every Leo feature. Brave currently verifies the protected environment and supplies its encryption key to your browser. Web search sends generated queries to Brave Search, which can read them under a zero-retention policy. Local use on desktop requires connecting Leo to a local model through Bring Your Own Model."
     },
     "research_notes": [
       "When GLM 5.3 Flash leaves beta or protected processing expands, reassess supported models, feature coverage and browser-side verification before changing the protection level.",
       "Recheck browser automation when it leaves experimental testing. Confirm supported platforms and safeguards before recommending it."
     ],
     "sources": [
-      "https://brave.com/leo/",
-      "https://brave.com/privacy/browser/",
-      "https://brave.com/terms-of-use/",
-      "https://support.brave.app/api/v2/help_center/en-us/articles/26727364100493.json",
       "https://brave.com/blog/ai-browsing/",
       "https://brave.com/blog/browser-ai-tee/",
       "https://brave.com/blog/browser-ai-e2ee/",
-      "https://github.com/brave/ai-gateway/blob/main/aichat/serve/ohttp.py",
-      "https://github.com/brave/ai-gateway/blob/main/aichat/serve/services/near.py",
       "https://raw.githubusercontent.com/brave/brave-core/master/docs/premium_account_privacy.md",
-      "https://raw.githubusercontent.com/brave/brave-core/master/LICENSE",
       "https://brave.com/blog/published-proxy-config/",
-      "https://raw.githubusercontent.com/brave/brave-core/master/components/ai_chat/core/browser/engine/conversation_api_client.cc",
-      "https://raw.githubusercontent.com/brave/brave-core/master/components/ai_chat/core/browser/engine/oblivious_http_api_client.cc",
-      "https://raw.githubusercontent.com/brave/brave-core/master/components/ai_chat/core/browser/utils.cc",
-      "https://profincognito.me/tools/ai/braveleo/"
+      "https://support.brave.app/hc/en-us/articles/34070140231821-How-do-I-use-the-Bring-Your-Own-Model-BYOM-with-Brave-Leo"
     ],
     "checked_at": "2026-10-21",
     "image": "/images/explore/brave-leo.webp"
@@ -72,6 +63,7 @@
     "features": ["chat", "documents", "search", "images"],
     "platforms": ["web", "android", "ios"],
     "account_required": false,
+    "local_available": false,
     "protection_level": "basic",
     "privacy": {
       "highlights": [
@@ -87,23 +79,10 @@
       "When Proton's announced desktop Lumo app is released, check supported systems, local file access, and privacy settings before updating platforms or recommending it."
     ],
     "sources": [
-      "https://proton.me/lumo",
-      "https://proton.me/lumo/download",
-      "https://proton.me/lumo/pricing",
-      "https://proton.me/lumo/privacy-policy",
-      "https://proton.me/lumo/terms",
-      "https://proton.me/legal/privacy",
       "https://proton.me/support/lumo-privacy",
       "https://proton.me/blog/lumo-security-model",
       "https://proton.me/blog/lumo-2",
-      "https://proton.me/support/apertus-lumo",
-      "https://raw.githubusercontent.com/ProtonMail/WebClients/main/applications/lumo/package.json",
-      "https://profincognito.me/tools/ai/proton-lumo/",
-      "https://privacytools.io/app/lumo",
-      "https://www.macrumors.com/2026/06/30/proton-lumo-version-2-new-features/",
-      "https://www.techradar.com/pro/lumo-ai-review",
-      "https://proton.me/blog/2026-spring-summer-roadmaps",
-      "https://apps.apple.com/us/app/lumo-ai-by-proton/id6746714949"
+      "https://proton.me/support/apertus-lumo"
     ],
     "checked_at": "2026-10-14",
     "image": "/images/explore/proton-lumo.webp"
@@ -126,6 +105,7 @@
     "features": ["chat", "documents", "images"],
     "platforms": ["web", "windows", "macos", "android", "ios"],
     "account_required": false,
+    "local_available": false,
     "protection_level": "basic",
     "privacy": {
       "highlights": [
@@ -140,18 +120,10 @@
     },
     "research_notes": [],
     "sources": [
-      "https://duckduckgo.com/duckduckgo-help-pages/duckai",
-      "https://duckduckgo.com/duckai/privacy-terms",
-      "https://duckduckgo.com/privacy",
       "https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy",
       "https://duckduckgo.com/duckduckgo-help-pages/what-information-does-duckai-share-with-model-providers",
       "https://duckduckgo.com/duckduckgo-help-pages/duckai/image-creation",
-      "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/duck-ai/does-duckai-support-file-uploads",
-      "https://duckduckgo.com/duckduckgo-help-pages/duckai/chat-models",
-      "https://duckduckgo.com/pro/privacy-terms/us",
-      "https://duckduckgo.com/duckduckgo-help-pages/sync-and-backup/sync-and-backup-privacy",
-      "https://privacytools.io/app/duck-ai",
-      "https://www.techradar.com/pro/duck-ai-review"
+      "https://duckduckgo.com/duckduckgo-help-pages/sync-and-backup/sync-and-backup-privacy"
     ],
     "checked_at": "2026-10-14",
     "image": "/images/explore/duck-ai.webp"
@@ -174,6 +146,7 @@
     "features": ["chat", "documents", "search", "images", "agents"],
     "platforms": ["web", "macos", "android", "ios"],
     "account_required": false,
+    "local_available": false,
     "protection_level": "enhanced",
     "privacy": {
       "highlights": [
@@ -187,19 +160,9 @@
     },
     "research_notes": [],
     "sources": [
-      "https://venice.ai/privacy",
-      "https://venice.ai/legal/privacy-policy",
-      "https://venice.ai/legal/tos",
-      "https://venice.ai/pricing",
-      "https://venice.ai/features",
-      "https://venice.ai/faqs",
-      "https://venice.ai/lp/download",
       "https://docs.venice.ai/overview/privacy",
       "https://docs.venice.ai/guides/features/tee-e2ee-models",
-      "https://apps.apple.com/us/app/venice-ai/id6742061900",
-      "https://play.google.com/store/apps/details?id=com.ai.venice&hl=en_US",
-      "https://diyai.io/ai-tools/productivity/reviews/venice-ai-review/",
-      "https://www.roborhythms.com/venice-ai-review/"
+      "https://venice.ai/pricing"
     ],
     "checked_at": "2026-10-14",
     "image": "/images/explore/venice.webp"
@@ -222,6 +185,7 @@
     "features": ["chat", "documents", "search"],
     "platforms": ["web", "ios", "macos"],
     "account_required": true,
+    "local_available": false,
     "protection_level": "enhanced",
     "privacy": {
       "highlights": [
@@ -234,22 +198,11 @@
     },
     "research_notes": [],
     "sources": [
-      "https://confer.to/",
-      "https://confer.to/privacy/index.html",
-      "https://confer.to/terms/index.html",
       "https://confer.to/blog/2025/12/passkey-encryption/",
       "https://confer.to/blog/2026/01/private-inference/",
       "https://confer.to/blog/2026/03/encrypted-meta/",
-      "https://apps.apple.com/us/app/confer-private-ai/id6760171224",
-      "https://github.com/ConferLabs/confer-image",
       "https://github.com/ConferLabs/confer-proxy",
-      "https://github.com/ConferLabs/confer-worker-image",
-      "https://raw.githubusercontent.com/ConferLabs/confer-proxy/master/src/main/java/org/moxie/confer/proxy/services/TavilySearchService.java",
-      "https://raw.githubusercontent.com/ConferLabs/confer-proxy/master/src/main/java/org/moxie/confer/proxy/tools/web/WebSearchTool.java",
-      "https://raw.githubusercontent.com/ConferLabs/confer-proxy/master/src/main/java/org/moxie/confer/proxy/controllers/OpenAIWebsocketHandler.java",
-      "https://stripe.com/privacy",
-      "https://techcrunch.com/2026/01/18/moxie-marlinspike-has-a-privacy-conscious-alternative-to-chatgpt/",
-      "https://decrypt.co/359454/best-ai-tools-respect-privacy"
+      "https://stripe.com/privacy"
     ],
     "checked_at": "2026-10-14",
     "image": "/images/explore/confer.webp"

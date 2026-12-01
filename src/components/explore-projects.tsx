@@ -259,14 +259,6 @@ export function ProjectProfile({
           : "No"
         : "-",
     ],
-    [
-      "Data hosting",
-      Array.isArray(project.hosting_locations)
-        ? project.hosting_locations.length
-          ? project.hosting_locations.join(" / ")
-          : "Your device"
-        : "-",
-    ],
   ];
   return (
     <>

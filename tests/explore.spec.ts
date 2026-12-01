@@ -63,6 +63,7 @@ test("main navigation opens Explore without changing the four homepage work card
   ).toBeVisible();
 });
 
+const projectFields = Object.keys(projects[0]).sort();
 const categories = [
   { slug: "private-ai", name: "Private AI", projects },
   {
@@ -149,6 +150,7 @@ for (const entry of entries) {
       const currentProject = projects.find(
         (item) => item.id === entry.id,
       ) as Project;
+      expect(Object.keys(currentProject).sort()).toEqual(projectFields);
       expect(
         await page
           .getByRole("region", { name: "Project facts", exact: true })
@@ -162,7 +164,6 @@ for (const entry of entries) {
         "Platforms",
         "Pricing",
         "Standalone local use",
-        "Data hosting",
       ]);
       await expect(
         page

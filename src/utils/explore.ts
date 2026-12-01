@@ -27,8 +27,7 @@ export interface Project {
   features: string[];
   platforms: string[];
   account_required: boolean | null;
-  local_available?: boolean | null;
-  hosting_locations?: string[] | null;
+  local_available: boolean | null;
   protection_level: ProtectionLevel;
   privacy: {
     highlights: string[];
