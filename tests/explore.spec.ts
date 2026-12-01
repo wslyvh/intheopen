@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 import projects from "../data/private-ai.json";
+import passwordManagers from "../data/password-managers.json";
+import type { Project } from "../src/utils/explore";
+import { logoGridPositions } from "../src/utils/open-graph-layout";
 
 test("the Private AI hub links to every profile from its category data", async ({
   request,
@@ -19,12 +22,16 @@ test("the Private AI hub links to every profile from its category data", async (
   }
 });
 
-test("Explore redirects to its first category and returns 404 for unknown profiles", async ({
+test("Explore serves its category overview and returns 404 for unknown profiles", async ({
   request,
 }) => {
-  const redirect = await request.get("/explore", { maxRedirects: 0 });
-  expect(redirect.status()).toBe(307);
-  expect(redirect.headers().location).toBe("/explore/private-ai");
+  const overview = await request.get("/explore", { maxRedirects: 0 });
+  expect(overview.status()).toBe(200);
+  expect(overview.headers().location).toBeUndefined();
+  const html = await overview.text();
+  for (const slug of ["private-ai", "password-managers", "black-friday"]) {
+    expect(html).toContain(`href="/explore/${slug}"`);
+  }
   const missing = await request.get("/explore/not-a-project");
   expect(missing.status()).toBe(404);
 });
@@ -48,16 +55,30 @@ test("main navigation opens Explore without changing the four homepage work card
   ).toHaveCount(0);
   await expect(
     navigation.getByRole("link", { name: "explore", exact: true }),
-  ).toHaveAttribute("href", "/explore/private-ai");
+  ).toHaveAttribute("href", "/explore");
   await navigation.getByRole("link", { name: "explore", exact: true }).click();
-  await expect(page).toHaveURL(/\/explore\/private-ai$/);
+  await expect(page).toHaveURL(/\/explore$/);
   await expect(
     page.getByRole("navigation", { name: "Main", exact: true }),
   ).toBeVisible();
 });
 
-const entries = [{ id: "private-ai", name: "Private AI" }, ...projects];
+const projectFields = Object.keys(projects[0]).sort();
+const categories = [
+  { slug: "private-ai", name: "Private AI", projects },
+  {
+    slug: "password-managers",
+    name: "Password managers",
+    projects: passwordManagers,
+  },
+];
+const entries = categories.flatMap((category) => [
+  { id: category.slug, name: category.name, category },
+  ...category.projects.map((project) => ({ ...project, category })),
+]);
 for (const entry of entries) {
+  const { category } = entry;
+  const projects = category.projects;
   test(`${entry.name} has complete rendered metadata and structured data`, async ({
     page,
     request,
@@ -113,19 +134,23 @@ for (const entry of entries) {
     const types = graph.map((node) => node["@type"]);
     expect(types).toContain("BreadcrumbList");
     expect(types).toContain(
-      entry.id === "private-ai" ? "CollectionPage" : "WebPage",
+      entry.id === category.slug ? "CollectionPage" : "WebPage",
     );
     expect(types).toContain(
-      entry.id === "private-ai" ? "ItemList" : "SoftwareApplication",
+      entry.id === category.slug ? "ItemList" : "SoftwareApplication",
     );
-    if (entry.id !== "private-ai") {
+    if (entry.id !== category.slug) {
       const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
       await expect(
         breadcrumb.getByRole("link", { name: "Home", exact: true }),
       ).toHaveAttribute("href", "/");
       await expect(
-        breadcrumb.getByRole("link", { name: "Private AI", exact: true }),
-      ).toHaveAttribute("href", "/explore/private-ai");
+        breadcrumb.getByRole("link", { name: category.name, exact: true }),
+      ).toHaveAttribute("href", `/explore/${category.slug}`);
+      const currentProject = projects.find(
+        (item) => item.id === entry.id,
+      ) as Project;
+      expect(Object.keys(currentProject).sort()).toEqual(projectFields);
       expect(
         await page
           .getByRole("region", { name: "Project facts", exact: true })
@@ -138,7 +163,16 @@ for (const entry of entries) {
         "Features",
         "Platforms",
         "Pricing",
+        "Standalone local use",
       ]);
+      await expect(
+        page
+          .getByRole("region", { name: "Project facts", exact: true })
+          .locator("dt")
+          .filter({ hasText: /^Country$/ })
+          .locator("..")
+          .locator("dd"),
+      ).toHaveText(currentProject.country ?? "-");
       const projectLinks = page.getByRole("navigation", {
         name: "Project links",
       });
@@ -195,7 +229,7 @@ for (const entry of entries) {
           .allTextContents(),
       ).toEqual(["Basic", "Enhanced", "Maximum"]);
     }
-    if (entry.id === "private-ai") {
+    if (entry.id === category.slug) {
       const list = graph.find((node) => node["@type"] === "ItemList");
       expect(list?.numberOfItems).toBe(projects.length);
       expect(list?.itemListElement).toHaveLength(projects.length);
@@ -222,3 +256,18 @@ for (const entry of entries) {
     expect(await sitemap.text()).toContain(`<loc>${seo.canonical}</loc>`);
   });
 }
+
+test("OG layouts include every item without duplicate or undefined positions", () => {
+  for (const count of [0, 1, 2, 3, 4, 5, 6, 9, 30, 31, 50]) {
+    const positions = logoGridPositions(count);
+    expect(positions).toHaveLength(count);
+    expect(
+      new Set(positions.map(({ column, row }) => `${column}:${row}`)).size,
+    ).toBe(count);
+    expect(
+      positions.every(
+        ({ column, row }) => Number.isFinite(column) && Number.isFinite(row),
+      ),
+    ).toBe(true);
+  }
+});

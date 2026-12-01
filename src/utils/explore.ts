@@ -27,6 +27,7 @@ export interface Project {
   features: string[];
   platforms: string[];
   account_required: boolean | null;
+  local_available: boolean | null;
   protection_level: ProtectionLevel;
   privacy: {
     highlights: string[];
@@ -87,20 +88,60 @@ export function getExploreEntry(slug: string) {
   return undefined;
 }
 
-export function categoryCopy(slug: string) {
-  if (slug === "private-ai") {
-    return {
-      title: "Private AI",
-      description:
-        "Explore AI assistants and learn who can access your messages, how history is protected, and which settings matter.",
-    };
-  }
-  return {
-    title: slug
-      .replace(/-/g, " ")
-      .replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    description: "Explore projects and their privacy protections.",
-  };
+interface CategoryCopy {
+  title: string;
+  description: string;
+  seoTitle: string;
+  keywords: string[];
+  applicationCategory: string;
+  logoOrder?: string[];
+}
+
+const categoryDetails: Record<string, CategoryCopy> = {
+  "private-ai": {
+    title: "Private AI",
+    description:
+      "Explore AI assistants and learn who can access your messages, how history is protected, and which settings matter.",
+    seoTitle: "Private AI assistants",
+    keywords: ["private AI", "AI assistants", "AI privacy"],
+    applicationCategory: "ProductivityApplication",
+    logoOrder: ["brave-leo", "duck-ai", "proton-lumo", "venice", "confer"],
+  },
+  "password-managers": {
+    title: "Password managers",
+    description:
+      "Explore password managers and learn who can access your vault, how syncing works, and how to keep control of your information.",
+    seoTitle: "Password managers",
+    keywords: [
+      "password managers",
+      "password security",
+      "password manager privacy",
+    ],
+    applicationCategory: "SecurityApplication",
+  },
+  "black-friday": {
+    title: "Black Friday deals",
+    description:
+      "Seasonal offers on privacy tools, security hardware and learning resources.",
+    seoTitle: "Black Friday privacy deals",
+    keywords: ["privacy deals", "Black Friday", "security tools"],
+    applicationCategory: "SecurityApplication",
+  },
+};
+
+export function categoryCopy(slug: string): CategoryCopy {
+  const title = slug
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return (
+    categoryDetails[slug] ?? {
+      title,
+      description: "Explore projects and their privacy protections.",
+      seoTitle: title,
+      keywords: ["privacy tools", "digital privacy"],
+      applicationCategory: "UtilitiesApplication",
+    }
+  );
 }
 
 export const platformLabels: Record<string, string> = {
@@ -117,9 +158,29 @@ export const pricingLabels = {
   paid: "Paid",
 };
 export const featureLabels: Record<string, string> = {
+  passwords: "Passwords",
+  passkeys: "Passkeys",
+  autofill: "Autofill",
+  totp: "Authentication codes",
+  sharing: "Vault sharing",
+  aliases: "Email aliases",
   chat: "Chat",
   documents: "Documents",
   search: "Web search",
   images: "Image creation",
   agents: "Multi-step tasks",
 };
+
+// Countries represented in the current catalog. Unclassified countries stay
+// unknown rather than being inferred to be outside Europe.
+const operatorRegions: Record<string, "Europe" | "North America"> = {
+  Canada: "North America",
+  Netherlands: "Europe",
+  Switzerland: "Europe",
+  "United States": "North America",
+};
+
+export function isBasedInEurope(country: string | null): boolean | null {
+  const region = country ? operatorRegions[country] : undefined;
+  return region ? region === "Europe" : null;
+}

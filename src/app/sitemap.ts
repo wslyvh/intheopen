@@ -62,9 +62,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}/explore/criteria`,
-      lastModified: "2026-11-29",
+      lastModified: "2026-12-01",
       changeFrequency: "monthly",
       priority: 0.7,
+    },
+    {
+      url: `${site.url}/explore`,
+      lastModified: "2026-12-01",
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     ...loadCategories().flatMap((category) => [
       {

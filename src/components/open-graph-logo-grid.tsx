@@ -20,9 +20,11 @@ interface GridLogo {
 }
 
 export function OpenGraphLogoGrid({ logos }: { logos: GridLogo[] }) {
-  const cell = 112;
-  const gridWidth = cell * 7;
-  const gridHeight = cell * 5;
+  const columns = Math.max(7, ...logos.map((logo) => logo.column + 1));
+  const rows = Math.max(5, ...logos.map((logo) => logo.row + 1));
+  const cell = Math.min(112, 784 / columns, 560 / rows);
+  const gridWidth = cell * columns;
+  const gridHeight = cell * rows;
   const tintedCells = [
     { column: 0, row: 2, fill: "#efe8d8", opacity: 0.55 },
     { column: 1, row: 3, fill: ogColors.line, opacity: 0.9 },
@@ -76,7 +78,7 @@ export function OpenGraphLogoGrid({ logos }: { logos: GridLogo[] }) {
               opacity={opacity}
             />
           ))}
-          {Array.from({ length: 8 }, (_, index) => (
+          {Array.from({ length: columns + 1 }, (_, index) => (
             <line
               key={`v-${index}`}
               x1={index * cell + 0.5}
@@ -87,7 +89,7 @@ export function OpenGraphLogoGrid({ logos }: { logos: GridLogo[] }) {
               strokeWidth="1"
             />
           ))}
-          {Array.from({ length: 6 }, (_, index) => (
+          {Array.from({ length: rows + 1 }, (_, index) => (
             <line
               key={`h-${index}`}
               x1="0"

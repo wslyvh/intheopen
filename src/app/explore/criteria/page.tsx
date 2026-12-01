@@ -39,7 +39,7 @@ const criteria = [
   {
     title: "Source availability",
     description:
-      "We require publicly available source code and prefer open-source licenses that let people inspect, use, modify, and share the software.",
+      "We prefer publicly available source code and open-source licenses. We consider proprietary tools when independent security audits and transparent documentation support their protections.",
   },
   {
     title: "Public track record",
@@ -60,6 +60,11 @@ const criteria = [
     title: "Privacy and security",
     description:
       "We look for established industry standards and best practices appropriate to the tool’s purpose and the personal information it handles.",
+  },
+  {
+    title: "Independent security audits",
+    description:
+      "We look for independent testing of the actual software and security design, with clear scope, findings, and evidence of how issues were addressed.",
   },
   {
     title: "Documentation",
