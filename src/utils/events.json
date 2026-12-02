@@ -38,10 +38,66 @@
     "location": "Mumbai, India"
   },
   {
-    "title": "Chaos Communication Congress (40C3)",
-    "url": "https://events.ccc.de/category/40c3/",
+    "title": "BSides Dresden 2026",
+    "url": "https://bsidesdresden.com/",
+    "date": "2026-12-05",
+    "endDate": "2026-12-05",
+    "location": "Dresden, Germany"
+  },
+  {
+    "title": "Workshop on Privacy-Preserving Technologies",
+    "url": "https://privacypreserving.tech/",
+    "date": "2026-12-07",
+    "endDate": "2026-12-07",
+    "location": "Hong Kong"
+  },
+  {
+    "title": "International Digital Rights Days",
+    "url": "https://internationaldigitalrightsdays.com/",
+    "date": "2026-12-10",
+    "endDate": "2026-12-11",
+    "location": "Local events worldwide"
+  },
+  {
+    "title": "BSides London 2026",
+    "url": "https://bsides.london/",
+    "date": "2026-12-12",
+    "endDate": "2026-12-12",
+    "location": "London, United Kingdom"
+  },
+  {
+    "title": "Internet Governance Forum 2026",
+    "url": "https://www.intgovforum.org/en/dashboard/igf-2026",
+    "date": "2026-12-14",
+    "endDate": "2026-12-18",
+    "location": "Nairobi, Kenya and online"
+  },
+  {
+    "title": "Chaos Communication Congress 40C3",
+    "url": "https://events.ccc.de/congress/2026/",
     "date": "2026-12-27",
     "endDate": "2026-12-30",
     "location": "Hamburg, Germany"
+  },
+  {
+    "title": "FOSDEM 2027",
+    "url": "https://fosdem.org/2027/",
+    "date": "2027-01-30",
+    "endDate": "2027-01-31",
+    "location": "Brussels, Belgium"
+  },
+  {
+    "title": "CPDP 2027",
+    "url": "https://www.cpdpconferences.org/",
+    "date": "2027-03-08",
+    "endDate": "2027-03-11",
+    "location": "Brussels, Belgium"
+  },
+  {
+    "title": "DEF CON 35",
+    "url": "https://defcon.org/html/links/dc-news.html",
+    "date": "2027-08-05",
+    "endDate": "2027-08-08",
+    "location": "Las Vegas, United States"
   }
 ]

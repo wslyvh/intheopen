@@ -19,6 +19,17 @@ npm run check
 npm run format
 ```
 
+## Events
+
+`src/utils/events.json` is the public source of truth for events, shared with the
+newsletter engine. To contribute, edit that file and open a pull request. Each
+entry has `title`, `url`, `date` (`YYYY-MM-DD`), `location`, and an optional
+`endDate`. Keep entries in date order and use the official event URL.
+
+The website displays upcoming and ongoing events, including date ranges. Past
+events are hidden automatically after their end date. The newsletter engine pulls
+this catalog from the public repository. Keep private research notes out of it.
+
 ## Explore
 
 `/explore/private-ai` lists reviewed AI assistants and how they handle privacy. `/explore` redirects there. Each project has a profile at `/explore/{id}`.
