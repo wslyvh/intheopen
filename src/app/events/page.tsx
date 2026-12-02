@@ -78,6 +78,9 @@ export default function EventsPage() {
                   className="font-mono text-sm font-bold lowercase"
                 >
                   {formatDate(event.date)}
+                  {event.endDate && event.endDate !== event.date
+                    ? ` – ${formatDate(event.endDate)}`
+                    : ""}
                 </time>
                 <div>
                   <h2 className="text-xl font-medium lowercase sm:text-2xl">
