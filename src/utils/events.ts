@@ -1,6 +1,7 @@
 import eventData from "@/utils/events.json";
 
 export type Event = {
+  id: string;
   title: string;
   url: string;
   date: string;

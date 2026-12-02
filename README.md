@@ -23,8 +23,10 @@ npm run format
 
 `src/utils/events.json` is the public source of truth for events, shared with the
 newsletter engine. To contribute, edit that file and open a pull request. Each
-entry has `title`, `url`, `date` (`YYYY-MM-DD`), `location`, and an optional
-`endDate`. Keep entries in date order and use the official event URL.
+entry has a unique, stable `id`, `title`, `url`, `date` (`YYYY-MM-DD`), `location`,
+and an optional `endDate`. Keep the same ID when correcting a title, date, or URL
+so the engine retains private research notes. For a new event, choose a new ID
+(for example, `fosdem-2028`). Keep entries in date order and use the official event URL.
 
 The website displays upcoming and ongoing events, including date ranges. Past
 events are hidden automatically after their end date. The newsletter engine pulls
