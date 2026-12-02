@@ -39,8 +39,33 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-function formatDate(date: string) {
-  return dateFormatter.format(new Date(`${date}T12:00:00Z`));
+function EventDate({ date }: { date: string }) {
+  const label = dateFormatter.format(new Date(`${date}T12:00:00Z`));
+  const [day, month, year] = label.split(" ");
+
+  return (
+    <time
+      dateTime={date}
+      aria-label={label}
+      className="flex items-center gap-2.5 font-mono font-medium whitespace-nowrap tabular-nums"
+    >
+      <span
+        aria-hidden="true"
+        className="shrink-0 basis-[46px] text-2xl leading-none tracking-[-0.04em]"
+      >
+        {month.toLowerCase()}
+      </span>
+      <span
+        aria-hidden="true"
+        className="border-base-content/20 grid shrink-0 basis-10 grid-rows-[24px_15px] border-l pl-2.5 text-right"
+      >
+        <span className="text-2xl leading-6">{day}</span>
+        <span className="text-base-content/60 text-xs leading-[15px]">
+          {year}
+        </span>
+      </span>
+    </time>
+  );
 }
 
 export default function EventsPage() {
@@ -71,19 +96,11 @@ export default function EventsPage() {
                 href={event.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group border-base-content/15 hover:bg-primary/10 focus-visible:outline-primary grid gap-5 border-b py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 sm:grid-cols-[11rem_1fr_auto] sm:items-center sm:px-4"
+                className="group border-base-content/15 hover:bg-primary/10 focus-visible:outline-primary grid grid-cols-[96px_minmax(0,1fr)_16px] items-center gap-x-3.5 border-b py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 sm:grid-cols-[104px_minmax(0,1fr)_auto] sm:gap-x-6 sm:px-4"
               >
-                <time
-                  dateTime={event.date}
-                  className="font-mono text-sm font-bold lowercase"
-                >
-                  {formatDate(event.date)}
-                  {event.endDate && event.endDate !== event.date
-                    ? ` – ${formatDate(event.endDate)}`
-                    : ""}
-                </time>
+                <EventDate date={event.date} />
                 <div>
-                  <h2 className="text-xl font-medium lowercase sm:text-2xl">
+                  <h2 className="text-lg font-medium lowercase sm:text-2xl">
                     {event.title}
                   </h2>
                   <p className="text-base-content/55 mt-1 flex items-center gap-1.5 text-sm">
@@ -92,7 +109,7 @@ export default function EventsPage() {
                   </p>
                 </div>
                 <ArrowUpRight
-                  className="size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-5"
                   aria-hidden="true"
                 />
               </a>
