@@ -1,13 +1,11 @@
 [
   {
-    "id": "f7195bb341db7729",
     "title": "Web3Privacy Now Tokyo",
     "url": "https://luma.com/ispxo30p",
     "date": "2026-09-18",
     "location": "Tokyo, Japan"
   },
   {
-    "id": "6b656315ee6c93f0",
     "title": "Bitkom Privacy Conference",
     "url": "https://www.privacy-conference.com/en",
     "date": "2026-09-29",
@@ -15,21 +13,18 @@
     "location": "Berlin, Germany"
   },
   {
-    "id": "781065740d7557b1",
     "title": "Brussels Privacy Symposium 2026",
     "url": "https://fpf.org/fpf-event/brussels-privacy-symposium-2026/",
     "date": "2026-10-13",
     "location": "Brussels, Belgium"
   },
   {
-    "id": "9853b65b1e155db8",
     "title": "Privacy Camp",
     "url": "https://privacycamp.eu/",
     "date": "2026-10-13",
     "location": "Brussels, Belgium"
   },
   {
-    "id": "43aba6675bbefe28",
     "title": "Mozilla Festival",
     "url": "https://www.mozillafoundation.org/en/festival/",
     "date": "2026-10-28",
@@ -37,14 +32,12 @@
     "location": "Barcelona, Spain"
   },
   {
-    "id": "1f048ac00365c743",
     "title": "Web3Privacy Congress",
     "url": "https://congress.web3privacy.info/",
     "date": "2026-11-02",
     "location": "Mumbai, India"
   },
   {
-    "id": "28e850a71683362d",
     "title": "BSides Dresden 2026",
     "url": "https://bsidesdresden.com/",
     "date": "2026-12-05",
@@ -52,7 +45,6 @@
     "location": "Dresden, Germany"
   },
   {
-    "id": "31ff0b3c9e1e9afa",
     "title": "Workshop on Privacy-Preserving Technologies",
     "url": "https://privacypreserving.tech/",
     "date": "2026-12-07",
@@ -60,7 +52,6 @@
     "location": "Hong Kong"
   },
   {
-    "id": "30383c1026342b51",
     "title": "International Digital Rights Days",
     "url": "https://internationaldigitalrightsdays.com/",
     "date": "2026-12-10",
@@ -68,7 +59,6 @@
     "location": "Local events worldwide"
   },
   {
-    "id": "ebda1784feaefee6",
     "title": "BSides London 2026",
     "url": "https://bsides.london/",
     "date": "2026-12-12",
@@ -76,7 +66,6 @@
     "location": "London, United Kingdom"
   },
   {
-    "id": "edbff0ba85f5e841",
     "title": "Internet Governance Forum 2026",
     "url": "https://www.intgovforum.org/en/dashboard/igf-2026",
     "date": "2026-12-14",
@@ -84,7 +73,6 @@
     "location": "Nairobi, Kenya and online"
   },
   {
-    "id": "dac3d705334adac1",
     "title": "Chaos Communication Congress 40C3",
     "url": "https://events.ccc.de/congress/2026/",
     "date": "2026-12-27",
@@ -92,7 +80,6 @@
     "location": "Hamburg, Germany"
   },
   {
-    "id": "2972026cb3266384",
     "title": "FOSDEM 2027",
     "url": "https://fosdem.org/2027/",
     "date": "2027-01-30",
@@ -100,7 +87,6 @@
     "location": "Brussels, Belgium"
   },
   {
-    "id": "ae1c97076e5b5c95",
     "title": "CPDP 2027",
     "url": "https://www.cpdpconferences.org/",
     "date": "2027-03-08",
@@ -108,7 +94,6 @@
     "location": "Brussels, Belgium"
   },
   {
-    "id": "9499c389d9a63b08",
     "title": "DEF CON 35",
     "url": "https://defcon.org/html/links/dc-news.html",
     "date": "2027-08-05",

@@ -67,7 +67,7 @@ export default function EventsPage() {
           {events.length > 0 ? (
             events.map((event) => (
               <a
-                key={event.id}
+                key={`${event.date}-${event.title}`}
                 href={event.url}
                 target="_blank"
                 rel="noopener noreferrer"
